@@ -37,6 +37,7 @@ const CORE_OPERATIONS = {
 	ProductListByCategoryProducts: cached("channel-locale"),
 	ProductListByCollection: cached("channel-locale"),
 	ProductListByCollectionProducts: cached("channel-locale"),
+	ProductQuestions: live(),
 	PageGetBySlug: cached("locale"),
 	MenuGetBySlug: cached("channel-locale"),
 	StorefrontContentPages: cached("channel-locale"),
@@ -64,6 +65,7 @@ const CORE_OPERATIONS = {
 	AccountAddressDelete: mutate(),
 	AccountSetDefaultAddress: mutate(),
 	AccountRequestDeletion: mutate(),
+	QuestionAsk: mutate(),
 
 	// Checkout surface (operation names are the GraphQL names, not the TS exports).
 	checkout: live(),

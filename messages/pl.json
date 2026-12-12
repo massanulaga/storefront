@@ -77,6 +77,24 @@
 			"previous": "Poprzednie zdjęcie",
 			"next": "Następne zdjęcie",
 			"counter": "{current} / {total}"
+		},
+		"questions": {
+			"heading": "Questions",
+			"countAnswered": "{count, plural, one {# question answered} other {# questions answered}}",
+			"askedOn": "{name} asked on {date}",
+			"anonymousAsker": "A shopper",
+			"answerLabel": "Answer from our team",
+			"empty": "No answered questions yet. Be the first to ask.",
+			"formHeading": "Ask a question",
+			"placeholder": "What would you like to know about this product?",
+			"counter": "{count} / 500",
+			"send": "Send question",
+			"thanks": "Thanks! Your question will appear here once our team answers it.",
+			"emptyError": "Write your question before sending it.",
+			"tooLong": "Keep your question to 500 characters or fewer.",
+			"failed": "Your question could not be sent. Try again.",
+			"signedOut": "Sign in to ask a question about this product.",
+			"signIn": "Sign in"
 		}
 	},
 	"plp": {

@@ -1,0 +1,12 @@
+mutation QuestionAsk($productId: ID!, $text: String!) {
+	questionAsk(productId: $productId, text: $text) {
+		question {
+			id
+		}
+		errors {
+			field
+			code
+			message
+		}
+	}
+}

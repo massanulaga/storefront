@@ -33,6 +33,7 @@ import {
 	VariantSectionError,
 	getDefaultGalleryImages,
 } from "@/ui/components/pdp";
+import { ProductQuestions } from "@/ui/components/pdp/product-questions";
 
 // Prefetch: default (auto). With global `partialPrefetching`, product-card links prefetch only
 // the App Shell. Do not use `prefetch={true}` on PLP cards — a per-link runtime prefetch would
@@ -260,6 +261,11 @@ async function ProductShell({
 						</ErrorBoundary>
 					),
 					attributes: productAttributesNode,
+					questions: (
+						<Suspense fallback={null}>
+							<ProductQuestions productId={view.id} locale={params.locale} channel={params.channel} />
+						</Suspense>
+					),
 				}}
 			/>
 		</>

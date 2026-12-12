@@ -1,0 +1,10 @@
+query ProductQuestions($productId: ID!) {
+	productQuestions(productId: $productId) {
+		id
+		text
+		answer
+		status
+		askerFirstName
+		createdAt
+	}
+}

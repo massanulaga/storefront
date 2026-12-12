@@ -38,6 +38,8 @@ export function PdpPresetLayout({
 						<div className={layout.attributesGalleryBlock}>{slots.attributes}</div>
 					)}
 				</div>
+
+				{slots.questions}
 			</div>
 		</div>
 	);

@@ -19,6 +19,8 @@ export interface PdpTemplateSlots {
 	breadcrumbs: ReactNode;
 	/** Default description / specs / shipping accordion. Optional to place. */
 	attributes: ReactNode;
+	/** Questions and answers under the product. Place once. */
+	questions: ReactNode;
 }
 
 export interface PdpTemplateProps {

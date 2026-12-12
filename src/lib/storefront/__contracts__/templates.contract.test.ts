@@ -61,6 +61,7 @@ describe("PDP templates", () => {
 						buyBox: slot("pdp-slot-buybox"),
 						breadcrumbs: slot("pdp-slot-breadcrumbs"),
 						attributes: slot("pdp-slot-attributes"),
+						questions: slot("pdp-slot-questions"),
 					},
 				}),
 			);

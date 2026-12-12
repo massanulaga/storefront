@@ -105,5 +105,14 @@
 			"skipped": false
 		}
 	],
-	"coreOverrides": []
+	"coreOverrides": [
+		{
+			"path": "src/lib/saleor/operations.ts",
+			"reason": "Registers ProductQuestions (live) and QuestionAsk (mutate) for the PDP Questions section."
+		},
+		{
+			"path": "src/lib/storefront/templates.ts",
+			"reason": "Adds the questions slot to PdpTemplateSlots so every PDP template can place the Questions section."
+		}
+	]
 }

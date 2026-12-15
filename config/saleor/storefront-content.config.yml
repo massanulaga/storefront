@@ -26,17 +26,6 @@ contentAttributes:
   - name: Returns window days
     inputType: NUMERIC
   # Storefront — Chrome
-  - name: Announcement ID
-    inputType: PLAIN_TEXT
-  # Seed + translations: keep {freeShippingThreshold} (value from storefront-policy model)
-  - name: Announcement message
-    inputType: PLAIN_TEXT
-  - name: Announcement href
-    inputType: PLAIN_TEXT
-  - name: Announcement link label
-    inputType: PLAIN_TEXT
-  - name: Announcement dismissible
-    inputType: BOOLEAN
   - name: Nav all products label
     inputType: PLAIN_TEXT
   - name: Nav view all label
@@ -150,11 +139,6 @@ modelTypes:
   - name: "Storefront — Chrome"
     slug: storefront-chrome
     attributes:
-      - attribute: Announcement ID
-      - attribute: Announcement message
-      - attribute: Announcement href
-      - attribute: Announcement link label
-      - attribute: Announcement dismissible
       - attribute: Nav all products label
       - attribute: Nav view all label
 
@@ -237,9 +221,6 @@ models:
     modelType: Storefront — Chrome
     isPublished: true
     attributes:
-      Announcement ID: ""
-      Announcement message: Free shipping on orders over {freeShippingThreshold}
-      Announcement dismissible: true
       Nav all products label: All
       Nav view all label: View all {label}
   - title: Storefront Products

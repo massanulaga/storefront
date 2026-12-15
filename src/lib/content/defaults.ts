@@ -21,13 +21,6 @@ export const defaultStorefrontContent = {
 		},
 	},
 	chrome: {
-		announcementBar: {
-			id: "",
-			message: "Free shipping on orders over {freeShippingThreshold}",
-			href: null,
-			linkLabel: null,
-			dismissible: true,
-		},
 		nav: {
 			allProductsLabel: "All",
 			viewAllLabel: "View all {label}",

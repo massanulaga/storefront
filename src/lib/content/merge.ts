@@ -31,10 +31,6 @@ export function mergeStorefrontContent(
 		chrome: {
 			...base.chrome,
 			...override.chrome,
-			announcementBar: {
-				...base.chrome.announcementBar,
-				...override.chrome?.announcementBar,
-			},
 			nav: {
 				...base.chrome.nav,
 				...override.chrome?.nav,

@@ -16,9 +16,6 @@ export type ConfiguratorSeedModel = {
 const ATTR = {
 	freeShippingThreshold: "Free shipping threshold",
 	returnsWindowDays: "Returns window days",
-	announcementId: "Announcement ID",
-	announcementMessage: "Announcement message",
-	announcementDismissible: "Announcement dismissible",
 	navAllProductsLabel: "Nav all products label",
 	navViewAllLabel: "Nav view all label",
 	listingTitle: "Listing title",
@@ -96,9 +93,6 @@ export function buildConfiguratorSeedModels(content: StorefrontContent): Configu
 			modelType: "Storefront — Chrome",
 			isPublished: true,
 			attributes: {
-				[ATTR.announcementId]: chrome.announcementBar.id,
-				[ATTR.announcementMessage]: chrome.announcementBar.message,
-				[ATTR.announcementDismissible]: chrome.announcementBar.dismissible,
 				[ATTR.navAllProductsLabel]: chrome.nav.allProductsLabel,
 				[ATTR.navViewAllLabel]: chrome.nav.viewAllLabel,
 			},

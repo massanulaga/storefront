@@ -43,6 +43,7 @@ const CORE_OPERATIONS = {
 	StorefrontContentPages: cached("channel-locale"),
 	CategoriesBySlug: cached("global"),
 	ChannelsList: cached("global", "app"),
+	ShopAnnouncement: live(),
 
 	// Storefront session reads.
 	CurrentUser: session(),

@@ -1,47 +1,25 @@
-import { resolveLocaleFromSlug } from "@/config/locale";
-import { resolveChannelCurrency } from "@/lib/channels/resolve-channel-currency";
-import { bindCacheProfile, CACHE_PROFILES } from "@/lib/saleor";
-import { defaultStorefrontContent } from "@/lib/content/defaults";
-import { getStorefrontContent } from "@/lib/content/get-storefront-content";
-import { buildPolicyLabelValues, formatPolicyAwareLabel } from "@/lib/content/policy-format";
-import type { AnnouncementBarContent, StorefrontContent } from "@/lib/content/types";
-
-/** Pure policy interpolation for announcement copy — testable without the cache runtime. */
-export function buildAnnouncementBarContent(
-	content: Pick<StorefrontContent, "policies" | "chrome">,
-	{ currency, localeSlug }: { currency: string; localeSlug: string },
-): AnnouncementBarContent {
-	const policyValues = buildPolicyLabelValues(content.policies, {
-		currency,
-		locale: resolveLocaleFromSlug(localeSlug).bcp47,
-	});
-	const bar = content.chrome.announcementBar;
-
-	return {
-		...bar,
-		message: formatPolicyAwareLabel(bar.message, policyValues, {
-			defaultTemplate: defaultStorefrontContent.chrome.announcementBar.message,
-			context: "announcementBar.message",
-		}),
-	};
-}
+import { ShopAnnouncementDocument } from "@/gql/graphql";
+import { liveQuery } from "@/lib/saleor";
+import type { AnnouncementBarContent } from "@/lib/content/types";
 
 /**
- * Cached storefront announcement copy with channel policy tokens resolved
- * (`{freeShippingThreshold}`, `{returnsWindowDays}`). Used by the browse chrome slot.
+ * Bar props from the Saleor shop announcement. Null when the switch is off or the
+ * message is blank. Dismissal keys on the message text, so a changed message shows again.
  */
-export async function getAnnouncementBarProps(
-	channel: string,
-	localeSlug: string,
-): Promise<AnnouncementBarContent> {
-	"use cache";
-	const bcp47 = resolveLocaleFromSlug(localeSlug).bcp47;
-	bindCacheProfile(CACHE_PROFILES.storefrontContent, { channel, locale: bcp47 });
+export function toAnnouncementBar(shop: {
+	announcementBarEnabled: boolean;
+	announcementBarMessage: string;
+}): AnnouncementBarContent | null {
+	const message = shop.announcementBarMessage.trim();
+	if (!shop.announcementBarEnabled || !message) return null;
 
-	const [content, currency] = await Promise.all([
-		getStorefrontContent(channel, localeSlug),
-		resolveChannelCurrency(channel),
-	]);
+	return { id: "", message, href: null, linkLabel: null, dismissible: true };
+}
 
-	return buildAnnouncementBarContent(content, { currency, localeSlug });
+/** Uncached read, so a message saved in the back office shows on the next page load. */
+export async function getAnnouncementBarProps(): Promise<AnnouncementBarContent | null> {
+	const result = await liveQuery(ShopAnnouncementDocument);
+	if (!result.ok || !result.data.shop) return null;
+
+	return toAnnouncementBar(result.data.shop);
 }

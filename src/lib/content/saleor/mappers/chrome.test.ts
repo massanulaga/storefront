@@ -5,7 +5,7 @@ import { mapChromePage } from "@/lib/content/saleor/mappers/chrome";
 import type { StorefrontContentPageFragment } from "@/gql/graphql";
 
 describe("mapChromePage", () => {
-	it("keeps empty announcement id when Saleor only sets message", () => {
+	it("ignores announcement attributes on the chrome page", () => {
 		const page: StorefrontContentPageFragment = {
 			slug: "storefront-chrome",
 			isPublished: true,
@@ -15,11 +15,11 @@ describe("mapChromePage", () => {
 
 		const merged = mergeStorefrontContent(defaultStorefrontContent, mapChromePage(page));
 
-		expect(merged.chrome.announcementBar.message).toBe("Sale on now");
-		expect(merged.chrome.announcementBar.id).toBe("");
+		expect(merged).toEqual(defaultStorefrontContent);
+		expect("announcementBar" in merged.chrome).toBe(false);
 	});
 
-	it("maps nav labels without announcement message", () => {
+	it("maps nav labels", () => {
 		const page: StorefrontContentPageFragment = {
 			slug: "storefront-chrome",
 			isPublished: true,
@@ -30,8 +30,5 @@ describe("mapChromePage", () => {
 		const merged = mergeStorefrontContent(defaultStorefrontContent, mapChromePage(page));
 
 		expect(merged.chrome.nav.allProductsLabel).toBe("Alle");
-		expect(merged.chrome.announcementBar.message).toBe(
-			defaultStorefrontContent.chrome.announcementBar.message,
-		);
 	});
 });

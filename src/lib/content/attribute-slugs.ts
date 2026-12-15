@@ -3,11 +3,6 @@
  * Grouped by PageType — see config/saleor/storefront-content.config.yml.
  */
 export const STOREFRONT_CHROME_ATTRIBUTES = {
-	announcementId: "announcement-id",
-	announcementMessage: "announcement-message",
-	announcementHref: "announcement-href",
-	announcementLinkLabel: "announcement-link-label",
-	announcementDismissible: "announcement-dismissible",
 	navAllProductsLabel: "nav-all-products-label",
 	navViewAllLabel: "nav-view-all-label",
 } as const;

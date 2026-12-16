@@ -31,7 +31,7 @@ export default function RootLayout({ children, params }: LayoutProps) {
 				<ScrollToTopOnNavigate />
 			</Suspense>
 			<Suspense fallback={<AnnouncementBarSkeleton />}>
-				<AnnouncementBarSlot params={params} />
+				<AnnouncementBarSlot />
 			</Suspense>
 			<StorefrontProviders>
 				<MainChrome params={params}>{children}</MainChrome>

@@ -1,0 +1,6 @@
+query ShopAnnouncement {
+	shop {
+		announcementBarEnabled
+		announcementBarMessage
+	}
+}

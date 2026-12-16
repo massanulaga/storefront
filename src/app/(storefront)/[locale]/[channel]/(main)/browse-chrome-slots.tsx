@@ -18,12 +18,10 @@ import { DismissibleAnnouncementBar } from "@/ui/sections/announcement-bar/annou
 
 export type BrowseRouteParams = Promise<{ locale: string; channel: string }>;
 
-/** Cached announcement copy + policy interpolation; nested Suspense for dismiss cookie. */
-export async function AnnouncementBarSlot({ params }: { params: BrowseRouteParams }) {
-	const { locale, channel } = await params;
-	const announcement = await getAnnouncementBarProps(channel, locale);
-
-	if (!announcement.message.trim()) {
+/** Shop announcement (live read); nested Suspense for dismiss cookie. */
+export async function AnnouncementBarSlot() {
+	const announcement = await getAnnouncementBarProps();
+	if (!announcement) {
 		return null;
 	}
 

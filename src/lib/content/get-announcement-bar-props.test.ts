@@ -1,43 +1,30 @@
 import { describe, expect, it } from "vitest";
-import { defaultStorefrontContent } from "@/lib/content/defaults";
-import type { StorefrontContent } from "@/lib/content/types";
-import { buildAnnouncementBarContent } from "@/lib/content/get-announcement-bar-props";
+import { toAnnouncementBar } from "@/lib/content/get-announcement-bar-props";
 
-const baseContent: StorefrontContent = {
-	...defaultStorefrontContent,
-	chrome: {
-		...defaultStorefrontContent.chrome,
-		announcementBar: {
-			id: "summer-sale",
-			message: "Free shipping on orders over {freeShippingThreshold}",
-			href: "/collections/sale",
-			linkLabel: "Shop sale",
-			dismissible: true,
-		},
-	},
-};
-
-describe("buildAnnouncementBarContent", () => {
-	it("interpolates policy tokens into the announcement message", () => {
-		const props = buildAnnouncementBarContent(baseContent, {
-			currency: "USD",
-			localeSlug: "en",
-		});
-
-		expect(props.message).toBe("Free shipping on orders over $75.00");
-		expect(props.id).toBe("summer-sale");
-		expect(props.href).toBe("/collections/sale");
-		expect(props.dismissible).toBe(true);
+describe("toAnnouncementBar", () => {
+	it("returns null when the switch is off", () => {
+		expect(
+			toAnnouncementBar({ announcementBarEnabled: false, announcementBarMessage: "Summer sale" }),
+		).toBeNull();
 	});
 
-	it("formats the threshold for the browse locale", () => {
-		const props = buildAnnouncementBarContent(baseContent, {
-			currency: "USD",
-			localeSlug: "pl",
-		});
+	it("returns null when the message is empty or whitespace", () => {
+		expect(toAnnouncementBar({ announcementBarEnabled: true, announcementBarMessage: "" })).toBeNull();
+		expect(toAnnouncementBar({ announcementBarEnabled: true, announcementBarMessage: "   " })).toBeNull();
+	});
 
-		expect(props.linkLabel).toBe("Shop sale");
-		expect(props.message).toContain("75");
-		expect(props.message).not.toContain("{freeShippingThreshold}");
+	it("returns a dismissible bar keyed on the message text when on", () => {
+		expect(
+			toAnnouncementBar({
+				announcementBarEnabled: true,
+				announcementBarMessage: "  Shipping delayed until Tuesday  ",
+			}),
+		).toEqual({
+			id: "",
+			message: "Shipping delayed until Tuesday",
+			href: null,
+			linkLabel: null,
+			dismissible: true,
+		});
 	});
 });

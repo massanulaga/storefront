@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { defaultStorefrontContent } from "@/lib/content/defaults";
 import { mergeStorefrontContent } from "@/lib/content/merge";
-import type { PartialStorefrontContent } from "@/lib/content/saleor/types";
 
 describe("mergeStorefrontContent", () => {
 	it("returns defaults when override is empty", () => {
@@ -20,18 +19,15 @@ describe("mergeStorefrontContent", () => {
 		expect(merged.policies.returns.windowDays).toBe(45);
 	});
 
-	it("merges chrome announcement fields without dropping defaults", () => {
-		const override: PartialStorefrontContent = {
+	it("merges nav labels without dropping defaults", () => {
+		const merged = mergeStorefrontContent(defaultStorefrontContent, {
 			chrome: {
-				announcementBar: {
-					message: "Summer sale — 20% off",
-				},
+				nav: { allProductsLabel: "Alle" },
 			},
-		};
-		const merged = mergeStorefrontContent(defaultStorefrontContent, override);
+		});
 
-		expect(merged.chrome.announcementBar.message).toBe("Summer sale — 20% off");
-		expect(merged.chrome.announcementBar.id).toBe(defaultStorefrontContent.chrome.announcementBar.id);
+		expect(merged.chrome.nav.allProductsLabel).toBe("Alle");
+		expect(merged.chrome.nav.viewAllLabel).toBe(defaultStorefrontContent.chrome.nav.viewAllLabel);
 	});
 
 	it("replaces homepage paragraph arrays when provided", () => {

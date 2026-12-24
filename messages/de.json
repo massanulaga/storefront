@@ -34,7 +34,7 @@
 	},
 	"pdp": {
 		"addToBag": "In die Tasche",
-		"freeShippingNote": "Kostenloser Versand bei Bestellungen über 50 $",
+		"freeShippingNote": "Kostenloser Versand bei Bestellungen über {freeShippingThreshold}",
 		"adding": "Wird hinzugefügt…",
 		"outOfStock": "Nicht auf Lager",
 		"selectOptions": "Optionen wählen",

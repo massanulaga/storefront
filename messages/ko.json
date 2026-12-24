@@ -34,7 +34,7 @@
 	},
 	"pdp": {
 		"addToBag": "장바구니에 담기",
-		"freeShippingNote": "$50 이상 주문 시 무료 배송",
+		"freeShippingNote": "{freeShippingThreshold} 이상 주문 시 무료 배송",
 		"adding": "담는 중...",
 		"outOfStock": "품절",
 		"selectOptions": "옵션 선택",

@@ -15,7 +15,7 @@ function readNote(locale: string): unknown {
 
 describe("pdp.freeShippingNote", () => {
 	it("has the exact English copy", () => {
-		expect(readNote("en")).toBe("Free shipping on orders over $50");
+		expect(readNote("en")).toBe("Free shipping on orders over {freeShippingThreshold}");
 	});
 
 	it.each(locales)("has a non-empty string in %s", (locale) => {

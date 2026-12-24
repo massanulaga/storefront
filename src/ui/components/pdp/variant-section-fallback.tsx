@@ -38,7 +38,7 @@ export interface VariantSectionFallbackProps {
 	price: string;
 	selectOptionsLabel: string;
 	secureCheckoutLabel: string;
-	freeShippingNote: string;
+	freeShippingNote?: string | null;
 	freeShippingTrustLabel?: string | null;
 }
 
@@ -59,10 +59,11 @@ export function variantSectionFallbackProps(input: {
 	currency: string;
 	locale: string;
 	selectOptionsLabel: string;
-	freeShippingNote: string;
+	translateFreeShippingNote: (freeShippingThreshold: string) => string;
 }): VariantSectionFallbackProps {
-	const { product, content, currency, locale, selectOptionsLabel, freeShippingNote } = input;
+	const { product, content, currency, locale, selectOptionsLabel, translateFreeShippingNote } = input;
 	const threshold = content.policies.shipping.freeShippingThreshold;
+	const freeShippingThresholdLabel = threshold != null ? formatMoney(threshold, currency, locale) : null;
 	return {
 		categoryName: product.category?.name,
 		price:
@@ -75,10 +76,11 @@ export function variantSectionFallbackProps(input: {
 			) || "",
 		selectOptionsLabel,
 		secureCheckoutLabel: content.surfaces.checkout.trust.secureCheckout,
-		freeShippingNote,
+		freeShippingNote:
+			freeShippingThresholdLabel != null ? translateFreeShippingNote(freeShippingThresholdLabel) : null,
 		freeShippingTrustLabel:
-			threshold != null
-				? `${content.surfaces.cart.trust.freeShippingPrefix} ${formatMoney(threshold, currency, locale)}`
+			freeShippingThresholdLabel != null
+				? `${content.surfaces.cart.trust.freeShippingPrefix} ${freeShippingThresholdLabel}`
 				: null,
 	};
 }
@@ -112,7 +114,9 @@ export function VariantSectionFallback({
 						<ShoppingBag className="mr-2 h-5 w-5" />
 						{selectOptionsLabel}
 					</Button>
-					<p className="text-center text-xs text-muted-foreground">{freeShippingNote}</p>
+					{freeShippingNote ? (
+						<p className="text-center text-xs text-muted-foreground">{freeShippingNote}</p>
+					) : null}
 					<div className="flex items-center justify-center gap-6 pt-2 text-xs text-muted-foreground">
 						<span className="flex items-center gap-1.5">
 							<svg

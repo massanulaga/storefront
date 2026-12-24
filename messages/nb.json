@@ -34,7 +34,7 @@
 	},
 	"pdp": {
 		"addToBag": "Legg i handlekurv",
-		"freeShippingNote": "Gratis frakt på bestillinger over $50",
+		"freeShippingNote": "Gratis frakt på bestillinger over {freeShippingThreshold}",
 		"adding": "Legger til…",
 		"outOfStock": "Utsolgt",
 		"selectOptions": "Velg alternativer",

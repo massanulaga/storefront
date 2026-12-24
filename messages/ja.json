@@ -34,7 +34,7 @@
 	},
 	"pdp": {
 		"addToBag": "バッグに追加",
-		"freeShippingNote": "$50以上のご注文で送料無料",
+		"freeShippingNote": "{freeShippingThreshold}以上のご注文で送料無料",
 		"adding": "追加中…",
 		"outOfStock": "在庫切れ",
 		"selectOptions": "オプションを選択",

@@ -192,7 +192,8 @@ async function ProductShell({
 				currency,
 				locale: intlLocale,
 				selectOptionsLabel: tPdp("selectOptions"),
-				freeShippingNote: tPdp("freeShippingNote"),
+				translateFreeShippingNote: (freeShippingThreshold) =>
+					tPdp("freeShippingNote", { freeShippingThreshold }),
 			})}
 		/>
 	);

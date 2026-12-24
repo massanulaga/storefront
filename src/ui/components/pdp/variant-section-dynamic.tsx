@@ -111,13 +111,15 @@ export async function VariantSectionDynamic({
 			: null;
 
 	const freeShippingThreshold = content.policies.shipping.freeShippingThreshold;
+	const freeShippingThresholdLabel =
+		freeShippingThreshold != null ? formatMoney(freeShippingThreshold, currency, intlLocale) : null;
+	const freeShippingNote =
+		freeShippingThresholdLabel != null
+			? t("freeShippingNote", { freeShippingThreshold: freeShippingThresholdLabel })
+			: null;
 	const freeShippingTrustLabel =
-		freeShippingThreshold != null
-			? `${content.surfaces.cart.trust.freeShippingPrefix} ${formatMoney(
-					freeShippingThreshold,
-					currency,
-					intlLocale,
-				)}`
+		freeShippingThresholdLabel != null
+			? `${content.surfaces.cart.trust.freeShippingPrefix} ${freeShippingThresholdLabel}`
 			: null;
 	const secureCheckoutLabel = content.surfaces.checkout.trust.secureCheckout;
 
@@ -181,6 +183,7 @@ export async function VariantSectionDynamic({
 					disabled={isAddToCartDisabled}
 					disabledReason={disabledReason}
 					secureCheckoutLabel={secureCheckoutLabel}
+					freeShippingNote={freeShippingNote}
 					freeShippingTrustLabel={freeShippingTrustLabel}
 				/>
 

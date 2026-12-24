@@ -7,7 +7,7 @@ import en from "../../../../messages/en.json";
 import { AddToCart } from "./add-to-cart";
 import { VariantSectionFallback } from "./variant-section-fallback";
 
-const NOTE = "Free shipping on orders over $50";
+const NOTE = "Free shipping on orders over $75.00";
 const NOTE_MARKUP = `<p class="text-center text-xs text-muted-foreground">${NOTE}</p>`;
 
 describe("free shipping note in the buy box", () => {
@@ -21,7 +21,11 @@ describe("free shipping note in the buy box", () => {
 			createElement(
 				Provider,
 				{ locale: "en", timeZone: "UTC", messages: { pdp: en.pdp } },
-				createElement(AddToCart, { price: "$90.00", secureCheckoutLabel: "Secure checkout" }),
+				createElement(AddToCart, {
+					price: "$90.00",
+					secureCheckoutLabel: "Secure checkout",
+					freeShippingNote: NOTE,
+				}),
 			),
 		);
 		expect(html).toContain(NOTE_MARKUP);

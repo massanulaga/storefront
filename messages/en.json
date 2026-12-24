@@ -34,6 +34,7 @@
 	},
 	"pdp": {
 		"addToBag": "Add to bag",
+		"freeShippingNote": "Free shipping on orders over $50",
 		"adding": "Adding...",
 		"outOfStock": "Out of stock",
 		"selectOptions": "Select options",

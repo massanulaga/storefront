@@ -34,6 +34,7 @@
 	},
 	"pdp": {
 		"addToBag": "Ajouter au panier",
+		"freeShippingNote": "Livraison gratuite pour les commandes de plus de 50 $",
 		"adding": "Ajout…",
 		"outOfStock": "Rupture de stock",
 		"selectOptions": "Choisir les options",

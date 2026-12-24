@@ -38,6 +38,7 @@ export interface VariantSectionFallbackProps {
 	price: string;
 	selectOptionsLabel: string;
 	secureCheckoutLabel: string;
+	freeShippingNote: string;
 	freeShippingTrustLabel?: string | null;
 }
 
@@ -58,8 +59,9 @@ export function variantSectionFallbackProps(input: {
 	currency: string;
 	locale: string;
 	selectOptionsLabel: string;
+	freeShippingNote: string;
 }): VariantSectionFallbackProps {
-	const { product, content, currency, locale, selectOptionsLabel } = input;
+	const { product, content, currency, locale, selectOptionsLabel, freeShippingNote } = input;
 	const threshold = content.policies.shipping.freeShippingThreshold;
 	return {
 		categoryName: product.category?.name,
@@ -73,6 +75,7 @@ export function variantSectionFallbackProps(input: {
 			) || "",
 		selectOptionsLabel,
 		secureCheckoutLabel: content.surfaces.checkout.trust.secureCheckout,
+		freeShippingNote,
 		freeShippingTrustLabel:
 			threshold != null
 				? `${content.surfaces.cart.trust.freeShippingPrefix} ${formatMoney(threshold, currency, locale)}`
@@ -91,6 +94,7 @@ export function VariantSectionFallback({
 	price,
 	selectOptionsLabel,
 	secureCheckoutLabel,
+	freeShippingNote,
 	freeShippingTrustLabel,
 }: VariantSectionFallbackProps) {
 	return (
@@ -108,6 +112,7 @@ export function VariantSectionFallback({
 						<ShoppingBag className="mr-2 h-5 w-5" />
 						{selectOptionsLabel}
 					</Button>
+					<p className="text-center text-xs text-muted-foreground">{freeShippingNote}</p>
 					<div className="flex items-center justify-center gap-6 pt-2 text-xs text-muted-foreground">
 						<span className="flex items-center gap-1.5">
 							<svg

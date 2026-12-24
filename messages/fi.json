@@ -34,6 +34,7 @@
 	},
 	"pdp": {
 		"addToBag": "Lisää koriin",
+		"freeShippingNote": "Ilmainen toimitus tilauksista yli 50 $",
 		"adding": "Lisätään…",
 		"outOfStock": "Loppunut varastosta",
 		"selectOptions": "Valitse vaihtoehdot",

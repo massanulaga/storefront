@@ -69,6 +69,7 @@ export function AddToCart({
 	secureCheckoutLabel,
 	freeShippingTrustLabel,
 }: AddToCartProps) {
+	const t = useTranslations("pdp");
 	return (
 		<div className="space-y-4">
 			<div className="flex items-baseline gap-3">
@@ -82,6 +83,8 @@ export function AddToCart({
 			</div>
 
 			<AddToCartButton disabled={disabled} disabledReason={disabledReason} />
+
+			<p className="text-center text-xs text-muted-foreground">{t("freeShippingNote")}</p>
 
 			<div className="flex items-center justify-center gap-6 pt-2 text-xs text-muted-foreground">
 				<span className="flex items-center gap-1.5">

@@ -19,11 +19,13 @@ describe("variantSectionFallbackProps", () => {
 			currency: "USD",
 			locale: "en-US",
 			selectOptionsLabel: "Select options",
+			freeShippingNote: "Free shipping on orders over $50",
 		});
 
 		expect(props.categoryName).toBe("Sneakers");
 		expect(props.price).toBe("$90.00");
 		expect(props.selectOptionsLabel).toBe("Select options");
+		expect(props.freeShippingNote).toBe("Free shipping on orders over $50");
 		expect(props.secureCheckoutLabel).toBe(defaultStorefrontContent.surfaces.checkout.trust.secureCheckout);
 		expect(props.freeShippingTrustLabel).toMatch(/75/);
 	});
@@ -41,6 +43,7 @@ describe("variantSectionFallbackProps", () => {
 			currency: "USD",
 			locale: "en-US",
 			selectOptionsLabel: "Select options",
+			freeShippingNote: "Free shipping on orders over $50",
 		});
 
 		expect(props.price).toBe("");
